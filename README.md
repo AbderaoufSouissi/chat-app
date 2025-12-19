@@ -52,7 +52,7 @@ chat-app/
    - **Frontend:** [http://localhost:5173](http://localhost:5173)
    - **Backend API:** [http://localhost:8080](http://localhost:8080)
    - **Neo4j Browser:** [http://localhost:7474](http://localhost:7474)
-     - Username: `username`
+     - Username: `neo4j`
      - Password: `password`
 
 4. **Stop the application:**
@@ -171,7 +171,7 @@ services:
       - "8080:8080"
     environment:
       - SPRING_NEO4J_URI=bolt://neo4j:7687
-      - SPRING_NEO4J_AUTHENTICATION_USERNAME=username
+      - SPRING_NEO4J_AUTHENTICATION_USERNAME=neo4j
       - SPRING_NEO4J_AUTHENTICATION_PASSWORD=password
       - JWT_SECRET=your_super_long_secret_key_for_signing_jwt_tokens_123456
     depends_on:
