@@ -14,4 +14,4 @@ jwt:
   refresh-token-expiration: 604800000
 
 frontend:
-  url: http://localhost:5173
+  url: http://localhost:3000
