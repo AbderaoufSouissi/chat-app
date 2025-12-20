@@ -1,0 +1,55 @@
+# ===============================
+# GLOBAL
+# ===============================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===============================
+# FRONTEND (Vite/React)
+# ===============================
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage/
+frontend/*.tsbuildinfo
+frontend/.parcel-cache/
+
+# ===============================
+# BACKEND (Spring Boot)
+# ===============================
+backend/target/
+backend/.gradle/
+backend/build/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/gradlew
+backend/gradlew.bat
+backend/*.jar
+backend/*.war
+backend/*.class
+backend/*.log
+backend/logs/
+backend/.env
+backend/.env.local
+backend/application-*.properties
+backend/application-*.yml
+backend/*.db
+backend/data/
+backend/tmp/
+backend/uploads/
+
+# ===============================
+# LOGS (BOTH)
+# ===============================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
