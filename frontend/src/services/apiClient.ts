@@ -2,7 +2,7 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { API_BASE_URL, API_ENDPOINTS } from '../config/api';
 import { tokenService } from './tokenService';
 
-// Create axios instance
+
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
@@ -10,7 +10,6 @@ const apiClient = axios.create({
   },
 });
 
-// Flag to prevent multiple refresh attempts
 let isRefreshing = false;
 let failedQueue: Array<{
   resolve: (token: string) => void;
@@ -28,7 +27,7 @@ const processQueue = (error: AxiosError | null, token: string | null = null) => 
   failedQueue = [];
 };
 
-// Request interceptor - attach access token
+
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = tokenService.getAccessToken();
@@ -42,15 +41,15 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Response interceptor - handle 401 and refresh token
+
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
-    // If error is 401 and we haven't already tried to refresh
+    
     if (error.response?.status === 401 && !originalRequest._retry) {
-      // Don't try to refresh if the failing request was the refresh endpoint itself
+     
       if (originalRequest.url?.includes(API_ENDPOINTS.AUTH.REFRESH)) {
         tokenService.clearTokens();
         window.location.href = '/login';
@@ -58,7 +57,7 @@ apiClient.interceptors.response.use(
       }
 
       if (isRefreshing) {
-        // If already refreshing, queue this request
+        
         return new Promise<string>((resolve, reject) => {
           failedQueue.push({ resolve, reject });
         })
