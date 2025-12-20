@@ -47,8 +47,11 @@ apiClient.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as InternalAxiosRequestConfig & { _retry?: boolean };
 
+    // Skip token refresh logic for auth endpoints (login/register)
+    const isAuthEndpoint = originalRequest.url?.includes(API_ENDPOINTS.AUTH.LOGIN) ||
+                           originalRequest.url?.includes(API_ENDPOINTS.AUTH.REGISTER);
     
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    if (error.response?.status === 401 && !originalRequest._retry && !isAuthEndpoint) {
      
       if (originalRequest.url?.includes(API_ENDPOINTS.AUTH.REFRESH)) {
         tokenService.clearTokens();
