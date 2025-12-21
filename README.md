@@ -49,7 +49,7 @@ chat-app/
    *The `--build` flag ensures that any changes to your Java or React code are rebuilt into the containers.*
 
 3. **Access the Services:**
-   - **Frontend:** [http://localhost:5173](http://localhost:5173)
+   - **Frontend:** [http://localhost:3000](http://localhost:3000)
    - **Backend API:** [http://localhost:8080](http://localhost:8080)
    - **Neo4j Browser:** [http://localhost:7474](http://localhost:7474)
      - Username: `neo4j`
@@ -101,7 +101,6 @@ The frontend runs in the browser and communicates with the backend via `localhos
 
 3. **Chat Interface:**
    - Type messages to interact with the Mock AI
-   - **Gen-UI Feature:** Type the word **"button"** in your prompt (e.g., *"Show me a button"*) and the system will render a dynamic UI component inside the chat bubble
 
 4. **Data Persistence:**
    - Refresh the page - your conversation history is automatically loaded from Neo4j
@@ -183,7 +182,7 @@ services:
     build: ./frontend
     container_name: chat-frontend
     ports:
-      - "5173:5173"
+      - "3000:5173"
     environment:
       - VITE_API_URL=http://localhost:8080
     depends_on:
@@ -228,7 +227,7 @@ RUN npm install
 COPY . .
 
 # Expose Vite port
-EXPOSE 5173
+EXPOSE 3000
 
 # Run Vite with --host to allow access from outside the container
 CMD ["npm", "run", "dev", "--", "--host"]
@@ -256,7 +255,7 @@ CMD ["npm", "run", "dev", "--", "--host"]
 
 ## 👤 Author
 
-**Your Name**
+**Name**
 - GitHub: [@AbderaoufSouissi](https://github.com/AbderaoufSouissi)
 
 ---
